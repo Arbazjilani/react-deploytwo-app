@@ -5,9 +5,9 @@ export default function App() {
  let [userData,setdata]=useState([])
 
   useEffect(()=>{
-    axios.get("http://localhost:3000/myData").then((res)=>{
+    axios.get("https://react-deploytwo-app-2.onrender.com/myData").then((res)=>{
             setdata(res.data);
-            
+
     }).catch((err)=>{
       console.log(err)
     })
@@ -20,8 +20,9 @@ export default function App() {
         {
           userData.map((cv)=>{
             return <div key={cv.id}>
-              <h1>name{cv.name}</h1>
-              <h1>name{cv.price}</h1>
+              <h3>Products</h3>
+              <h4>name:{cv.name}</h4>
+              <h4>price:{cv.price}</h4>
             </div>
           })
         }
